@@ -1,22 +1,22 @@
 # 🐱 Calculadora con Gatitos Animados
 
-Una calculadora interactiva con gatitos animados que reaccionan a tus clicks.
+Una calculadora interactiva con gatitos animados que reaccionan a los clicks.
 
-## ✨ Características
+##  Características
 
-- 🧮 Calculadora funcional con operaciones básicas
-- 🐱 Gatitos animados con personalidades únicas
-- 🔊 Efectos de sonido generados programáticamente
-- 🎨 Diseño responsive y moderno
-- ⚡ Animaciones fluidas con Anime.js
+- Calculadora funcional con operaciones básicas (principal version)
+- Gatitos animados con personalidades
+- Efectos de sonido generados programáticamente
+- Diseño responsive y moderno
+- Animaciones fluidas con Anime.js
 
-## 🚀 Cómo usar
+##  Cómo usar
 
 1. Abre `index.html` en tu navegador
-2. Usa la calculadora normalmente
-3. ¡Interactúa con los gatitos que aparecen!
+2. Usa la calculadora normalmente (no es avanzada solo que cumple con lo necesario)
+3. Interactúa con los gatitos que aparecen, puede tardar un poco solo espera
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 - HTML5
 - CSS3
