@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora con Gatito 🐱</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="control-sonido">
+        <button id="btn-sonido" class="btn-sonido">🔊</button>
+    </div>
+
+    <div class="contenedor-calculadora">
+        <div id="app-calculadora" class="calculadora">
+            <div class="pantalla">
+                <div id="anterior" class="operacion-anterior"></div>
+                <div id="actual" class="operacion-actual">0</div>
+            </div>
+            <div class="botones">
+                <button type="button" class="btn btn-borrar" data-accion="borrar">C</button>
+                <button type="button" class="btn btn-operacion" data-accion="cambiar-signo">±</button>
+                <button type="button" class="btn btn-operacion" data-accion="porcentaje">%</button>
+                <button type="button" class="btn btn-operacion" data-operador="÷">÷</button>
+
+                <button type="button" class="btn btn-numero">7</button>
+                <button type="button" class="btn btn-numero">8</button>
+                <button type="button" class="btn btn-numero">9</button>
+                <button type="button" class="btn btn-operacion" data-operador="×">×</button>
+
+                <button type="button" class="btn btn-numero">4</button>
+                <button type="button" class="btn btn-numero">5</button>
+                <button type="button" class="btn btn-numero">6</button>
+                <button type="button" class="btn btn-operacion" data-operador="-">-</button>
+
+                <button type="button" class="btn btn-numero">1</button>
+                <button type="button" class="btn btn-numero">2</button>
+                <button type="button" class="btn btn-numero">3</button>
+                <button type="button" class="btn btn-operacion" data-operador="+">+</button>
+
+                <button type="button" class="btn btn-numero btn-cero">0</button>
+                <button type="button" class="btn btn-numero">.</button>
+                <button type="button" class="btn btn-igual" data-accion="igual">=</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="js/principal.js"></script>
+</body>
+</html>
