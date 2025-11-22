@@ -12,3 +12,11 @@ Revisión del commit 0288916.
 | 1 ÷ 0 seguido de 5 | NaN | Entrada nueva con 5 |
 
 Se reprodujeron los casos mediante el teclado en pantalla y los manejadores originales. La operación anterior, el audio y la escena se encontraban en el mismo script.
+
+## Revisión visual con Impeccable
+
+- La calculadora y su valor actual se identifican rápido. La operación anterior queda demasiado tenue.
+- Las teclas de número se distinguen por superficie. El texto blanco de las operaciones amarillas requiere más contraste.
+- El audio se representa con un emoji sin nombre descriptivo. Los nombres del teclado deben describir las acciones.
+- El cuerpo bloquea el desplazamiento vertical. En una ventana baja el teclado puede quedar fuera del área navegable.
+- Los gatos en movimiento son parte del carácter del proyecto. El teclado necesita un área libre y una opción de concentración.
