@@ -1,4 +1,4 @@
-# 🐱 Calculadora con Gatitos Animados
+# Calculadora Demo
 
 Una calculadora interactiva con gatitos animados que reaccionan a los clicks.
 
