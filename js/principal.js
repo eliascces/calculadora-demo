@@ -1,87 +1,4 @@
-class Calculadora {
-    constructor(elementoAnterior, elementoActual) {
-        this.elementoAnterior = elementoAnterior;
-        this.elementoActual = elementoActual;
-        this.limpiar();
-    }
-
-    limpiar() {
-        this.actual = '0';
-        this.anterior = '';
-        this.operador = null;
-        this.actualizarPantalla();
-    }
-
-    borrar() {
-        if (this.actual.length === 1) this.actual = '0';
-        else this.actual = this.actual.slice(0, -1);
-        this.actualizarPantalla();
-    }
-
-    agregarNumero(numero) {
-        if (numero === '.' && this.actual.includes('.')) return;
-        if (this.actual === '0' && numero !== '.') this.actual = numero;
-        else this.actual += numero;
-        this.actualizarPantalla();
-    }
-
-    elegirOperacion(operador) {
-        if (this.actual === '') return;
-        if (this.anterior !== '') {
-            this.calcular();
-        }
-        this.operador = operador;
-        this.anterior = this.actual;
-        this.actual = '0';
-        this.actualizarPantalla();
-    }
-
-    calcular() {
-        const valorAnterior = parseFloat(this.anterior);
-        const valorActual = parseFloat(this.actual);
-        if (isNaN(valorAnterior) || isNaN(valorActual)) return;
-        
-        let resultado;
-        switch (this.operador) {
-            case '+': resultado = valorAnterior + valorActual; break;
-            case '-': resultado = valorAnterior - valorActual; break;
-            case '×': resultado = valorAnterior * valorActual; break;
-            case '÷':
-                if (valorActual === 0) {
-                    resultado = 'Error';
-                    break;
-                }
-                resultado = valorAnterior / valorActual; break;
-            case '%': resultado = valorAnterior * (valorActual / 100); break;
-            default: return;
-        }
-        
-        this.actual = (resultado === 'Error') ? 'Error' : String(resultado);
-        this.anterior = '';
-        this.operador = null;
-        this.actualizarPantalla();
-    }
-
-    cambiarSigno() {
-        if (this.actual === '0' || this.actual === 'Error') return;
-        if (this.actual.startsWith('-')) this.actual = this.actual.slice(1);
-        else this.actual = '-' + this.actual;
-        this.actualizarPantalla();
-    }
-
-    formatearNumero(cadenaNumero) {
-        if (cadenaNumero === 'Error') return 'Error';
-        const [parteEntera, decimal] = String(cadenaNumero).split('.');
-        const enteroFormateado = Number(parteEntera).toLocaleString();
-        return decimal ? `${enteroFormateado}.${decimal}` : enteroFormateado;
-    }
-
-    actualizarPantalla() {
-        this.elementoActual.textContent = this.formatearNumero(this.actual);
-        this.elementoAnterior.textContent = this.anterior ? 
-            `${this.formatearNumero(this.anterior)} ${this.operador || ''}` : '';
-    }
-}
+import { Calculadora } from './calculadora.mjs';
 
 class SistemaSonido {
     constructor() {
@@ -113,7 +30,7 @@ class SistemaSonido {
 
     reproducir(tipo) {
         if (!this.sonidoActivado) return;
-        
+
         switch(tipo) {
             case 'click':
                 this.reproducirClick();
@@ -140,17 +57,17 @@ class SistemaSonido {
             const now = this.audioContext.currentTime;
             const oscillator = this.audioContext.createOscillator();
             const gainNode = this.audioContext.createGain();
-            
+
             oscillator.connect(gainNode);
             gainNode.connect(this.audioContext.destination);
-            
+
             oscillator.frequency.setValueAtTime(400, now);
             oscillator.frequency.exponentialRampToValueAtTime(800, now + 0.1);
             oscillator.frequency.exponentialRampToValueAtTime(600, now + 0.2);
-            
+
             gainNode.gain.setValueAtTime(0.3, now);
             gainNode.gain.exponentialRampToValueAtTime(0.1, now + 0.3);
-            
+
             oscillator.start(now);
             oscillator.stop(now + 0.3);
         }
@@ -158,20 +75,20 @@ class SistemaSonido {
 
     reproducirTono(frecuencia, duracion, tipoOnda) {
         if (!this.audioContext) return;
-        
+
         try {
             const oscillator = this.audioContext.createOscillator();
             const gainNode = this.audioContext.createGain();
-            
+
             oscillator.connect(gainNode);
             gainNode.connect(this.audioContext.destination);
-            
+
             oscillator.type = tipoOnda;
             oscillator.frequency.value = frecuencia;
-            
+
             gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
             gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + duracion);
-            
+
             oscillator.start(this.audioContext.currentTime);
             oscillator.stop(this.audioContext.currentTime + duracion);
         } catch (e) {
@@ -181,14 +98,14 @@ class SistemaSonido {
 
     reproducirGatito(personalidad) {
         if (!this.sonidoActivado || !this.audioContext) return;
-        
+
         const now = this.audioContext.currentTime;
         const oscillator = this.audioContext.createOscillator();
         const gainNode = this.audioContext.createGain();
-        
+
         oscillator.connect(gainNode);
         gainNode.connect(this.audioContext.destination);
-      
+
         switch(personalidad) {
             case 'feliz':
                 //Maullido agudo y rápido
@@ -200,7 +117,7 @@ class SistemaSonido {
                 oscillator.start(now);
                 oscillator.stop(now + 0.3);
                 break;
-                
+
             case 'jugueton':
                 //Sonido juguetón con variaciones
                 oscillator.frequency.setValueAtTime(600, now);
@@ -212,7 +129,7 @@ class SistemaSonido {
                 oscillator.start(now);
                 oscillator.stop(now + 0.2);
                 break;
-                
+
             case 'timido':
                 //Maullido suave y corto
                 oscillator.frequency.setValueAtTime(500, now);
@@ -222,7 +139,7 @@ class SistemaSonido {
                 oscillator.start(now);
                 oscillator.stop(now + 0.3);
                 break;
-                
+
             case 'enojado':
                 //Sonido grave y prolongado
                 oscillator.frequency.setValueAtTime(300, now);
@@ -234,7 +151,7 @@ class SistemaSonido {
                 oscillator.start(now);
                 oscillator.stop(now + 0.4);
                 break;
-                
+
             case 'sorprendido':
                 //Sonido ascendente rápido
                 oscillator.frequency.setValueAtTime(400, now);
@@ -286,7 +203,7 @@ class SistemaAnimaciones {
 
     crearNubes() {
         const nubes = ['☁️', '⛅', '🌤️', '☁️'];
-        
+
         for (let i = 0; i < 8; i++) {
             const nube = document.createElement('div');
             nube.className = 'nube';
@@ -295,9 +212,9 @@ class SistemaAnimaciones {
             nube.style.opacity = `${0.6 + Math.random() * 0.3}`;
             nube.style.top = `${Math.random() * 100}%`;
             nube.style.left = `${-50 + Math.random() * 50}%`;
-            
+
             document.body.appendChild(nube);
-            
+
             anime({
                 targets: nube,
                 translateX: `+=${window.innerWidth + 200}`,
@@ -311,11 +228,11 @@ class SistemaAnimaciones {
 
     crearGatito() {
         if (this.gatitos.length >= 4) return;
-        
+
         const tipos = Object.keys(this.reacciones);
         const tipoAleatorio = tipos[Math.floor(Math.random() * tipos.length)];
         const personalidad = this.reacciones[tipoAleatorio];
-        
+
         const gatito = document.createElement('div');
         gatito.className = 'gatito';
         gatito.dataset.personalidad = personalidad.comportamiento;
@@ -325,17 +242,17 @@ class SistemaAnimaciones {
         gatito.style.fontSize = `${40 + Math.random() * 40}px`;
         gatito.style.top = `${20 + Math.random() * 60}%`;
         gatito.style.left = '-100px';
-        
+
         gatito.title = this.obtenerDescripcionPersonalidad(personalidad.comportamiento);
-        
+
         gatito.addEventListener('click', (e) => {
             e.stopPropagation();
             this.manejarClickGatito(gatito, personalidad);
         });
-        
+
         document.body.appendChild(gatito);
         this.gatitos.push(gatito);
-        
+
         this.animarGatito(gatito, personalidad.comportamiento);
     }
 
@@ -353,7 +270,7 @@ class SistemaAnimaciones {
     manejarClickGatito(gatito, personalidad) {
         this.sistemaSonido.reproducirGatito(personalidad.comportamiento);
         anime.remove(gatito);
-        
+
         switch(personalidad.comportamiento) {
             case 'feliz':
                 this.reaccionFeliz(gatito);
@@ -371,7 +288,7 @@ class SistemaAnimaciones {
                 this.reaccionSorprendido(gatito);
                 break;
         }
-        
+
         this.crearEfectosEspeciales(gatito, personalidad.comportamiento);
     }
 
@@ -384,9 +301,9 @@ class SistemaAnimaciones {
             duration: 1200,
             easing: 'easeOutElastic(1, .8)'
         });
-        
+
         this.crearCorazones(gatito);
-        
+
         setTimeout(() => {
             this.reanudarAnimacion(gatito, 'feliz');
         }, 2000);
@@ -399,7 +316,7 @@ class SistemaAnimaciones {
             { translateX: 30, translateY: -20 },
             { translateX: 0, translateY: 0 }
         ];
-        
+
         anime({
             targets: gatito,
             scale: [1, 1.3, 1],
@@ -409,9 +326,9 @@ class SistemaAnimaciones {
             duration: 1500,
             easing: 'easeInOutQuad'
         });
-        
+
         this.crearEstrellas(gatito);
-        
+
         setTimeout(() => {
             this.reanudarAnimacion(gatito, 'jugueton');
         }, 1800);
@@ -426,9 +343,9 @@ class SistemaAnimaciones {
             duration: 800,
             easing: 'easeOutQuad'
         });
-        
+
         this.crearLagrimas(gatito);
-        
+
         setTimeout(() => {
             anime({
                 targets: gatito,
@@ -450,9 +367,9 @@ class SistemaAnimaciones {
             duration: 1000,
             easing: 'easeInOutQuad'
         });
-        
+
         this.crearHumo(gatito);
-        
+
         anime({
             targets: gatito,
             translateX: window.innerWidth + 200,
@@ -472,9 +389,9 @@ class SistemaAnimaciones {
             duration: 800,
             easing: 'easeOutElastic(1, .8)'
         });
-        
+
         this.crearEfectoShock(gatito);
-        
+
         setTimeout(() => {
             this.reanudarAnimacion(gatito, 'sorprendido');
         }, 1500);
@@ -507,9 +424,9 @@ class SistemaAnimaciones {
             corazon.textContent = '💖';
             corazon.style.left = gatito.getBoundingClientRect().left + 'px';
             corazon.style.top = gatito.getBoundingClientRect().top + 'px';
-            
+
             document.body.appendChild(corazon);
-            
+
             anime({
                 targets: corazon,
                 translateY: anime.random(-80, -150),
@@ -530,9 +447,9 @@ class SistemaAnimaciones {
             lagrima.textContent = '💧';
             lagrima.style.left = gatito.getBoundingClientRect().left + 'px';
             lagrima.style.top = gatito.getBoundingClientRect().top + 'px';
-            
+
             document.body.appendChild(lagrima);
-            
+
             anime({
                 targets: lagrima,
                 translateY: 60,
@@ -552,9 +469,9 @@ class SistemaAnimaciones {
         shock.textContent = '⚡';
         shock.style.left = gatito.getBoundingClientRect().left + 'px';
         shock.style.top = gatito.getBoundingClientRect().top + 'px';
-        
+
         document.body.appendChild(shock);
-        
+
         anime({
             targets: shock,
             scale: [0, 3],
@@ -573,9 +490,9 @@ class SistemaAnimaciones {
             estrella.textContent = '⭐';
             estrella.style.left = gatito.getBoundingClientRect().left + 'px';
             estrella.style.top = gatito.getBoundingClientRect().top + 'px';
-            
+
             document.body.appendChild(estrella);
-            
+
             anime({
                 targets: estrella,
                 translateY: anime.random(-40, -100),
@@ -597,9 +514,9 @@ class SistemaAnimaciones {
             humo.textContent = '💨';
             humo.style.left = gatito.getBoundingClientRect().left + 'px';
             humo.style.top = gatito.getBoundingClientRect().top + 'px';
-            
+
             document.body.appendChild(humo);
-            
+
             anime({
                 targets: humo,
                 translateY: anime.random(-30, -80),
@@ -616,7 +533,7 @@ class SistemaAnimaciones {
     animarGatito(gatito, comportamiento = 'normal') {
         const duracion = 15000 + Math.random() * 10000;
         const personalidad = gatito.dataset.personalidad;
-        
+
         const animacionBase = {
             targets: gatito,
             translateX: [
@@ -658,7 +575,7 @@ class SistemaAnimaciones {
         gatito.textContent = personalidad.emojis[
             Math.floor(Math.random() * personalidad.emojis.length)
         ];
-        
+
         this.animarGatito(gatito, comportamiento);
     }
 
@@ -677,8 +594,11 @@ class SistemaAnimaciones {
 document.addEventListener('DOMContentLoaded', function() {
     const elementoAnterior = document.getElementById('anterior');
     const elementoActual = document.getElementById('actual');
-    const calculadora = new Calculadora(elementoAnterior, elementoActual);
-    
+    const calculadora = new Calculadora(({ anterior, actual }) => {
+        elementoAnterior.textContent = anterior;
+        elementoActual.textContent = actual;
+    });
+
 
     const sistemaSonido = new SistemaSonido();
     const sistemaAnimaciones = new SistemaAnimaciones(sistemaSonido);
@@ -686,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelector('.botones').addEventListener('click', (e) => {
         const objetivo = e.target;
         if (objetivo.tagName !== 'BUTTON') return;
-        
+
         const accion = objetivo.dataset.accion;
         const operador = objetivo.dataset.operador;
         const valor = objetivo.textContent;
@@ -745,7 +665,7 @@ document.addEventListener('DOMContentLoaded', function() {
             calculadora.actualizarPantalla();
         }
     });
-    
+
     //Reanudar AudioContext al primer clic si está suspendido
     document.body.addEventListener('click', function() {
         if (sistemaSonido.audioContext && sistemaSonido.audioContext.state === 'suspended') {

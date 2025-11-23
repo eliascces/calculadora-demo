@@ -1,0 +1,82 @@
+export class Calculadora {
+    constructor(alCambiar = () => {}) {
+        this.alCambiar = alCambiar;
+        this.limpiar();
+    }
+
+    limpiar() {
+        this.actual = '0';
+        this.anterior = '';
+        this.operador = null;
+        this.actualizarPantalla();
+    }
+
+    borrar() {
+        if (this.actual.length === 1) this.actual = '0';
+        else this.actual = this.actual.slice(0, -1);
+        this.actualizarPantalla();
+    }
+
+    agregarNumero(numero) {
+        if (numero === '.' && this.actual.includes('.')) return;
+        if (this.actual === '0' && numero !== '.') this.actual = numero;
+        else this.actual += numero;
+        this.actualizarPantalla();
+    }
+
+    elegirOperacion(operador) {
+        if (this.actual === '') return;
+        if (this.anterior !== '') {
+            this.calcular();
+        }
+        this.operador = operador;
+        this.anterior = this.actual;
+        this.actual = '0';
+        this.actualizarPantalla();
+    }
+
+    calcular() {
+        const valorAnterior = parseFloat(this.anterior);
+        const valorActual = parseFloat(this.actual);
+        if (isNaN(valorAnterior) || isNaN(valorActual)) return;
+
+        let resultado;
+        switch (this.operador) {
+            case '+': resultado = valorAnterior + valorActual; break;
+            case '-': resultado = valorAnterior - valorActual; break;
+            case '×': resultado = valorAnterior * valorActual; break;
+            case '÷':
+                if (valorActual === 0) {
+                    resultado = 'Error';
+                    break;
+                }
+                resultado = valorAnterior / valorActual; break;
+            case '%': resultado = valorAnterior * (valorActual / 100); break;
+            default: return;
+        }
+
+        this.actual = (resultado === 'Error') ? 'Error' : String(resultado);
+        this.anterior = '';
+        this.operador = null;
+        this.actualizarPantalla();
+    }
+
+    cambiarSigno() {
+        if (this.actual === '0' || this.actual === 'Error') return;
+        if (this.actual.startsWith('-')) this.actual = this.actual.slice(1);
+        else this.actual = '-' + this.actual;
+        this.actualizarPantalla();
+    }
+
+    formatearNumero(cadenaNumero) {
+        if (cadenaNumero === 'Error') return 'Error';
+        const [parteEntera, decimal] = String(cadenaNumero).split('.');
+        const enteroFormateado = Number(parteEntera).toLocaleString();
+        return decimal ? `${enteroFormateado}.${decimal}` : enteroFormateado;
+    }
+
+    actualizarPantalla() {
+        const anterior = this.anterior ? this.formatearNumero(this.anterior) + ' ' + (this.operador || '') : '';
+        this.alCambiar({ actual: this.formatearNumero(this.actual), anterior });
+    }
+}
