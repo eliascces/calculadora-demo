@@ -8,6 +8,7 @@ export class Calculadora {
         this.actual = '0';
         this.anterior = '';
         this.operador = null;
+        this.fase = 'entrada';
         this.actualizarPantalla();
     }
 
@@ -19,6 +20,7 @@ export class Calculadora {
 
     agregarNumero(numero) {
         if (numero === '.' && this.actual.includes('.')) return;
+        this.fase = 'entrada';
         if (this.actual === '0' && numero !== '.') this.actual = numero;
         else this.actual += numero;
         this.actualizarPantalla();
@@ -31,6 +33,7 @@ export class Calculadora {
         }
         this.operador = operador;
         this.anterior = this.actual;
+        this.fase = 'operador';
         this.actual = '0';
         this.actualizarPantalla();
     }
@@ -55,7 +58,8 @@ export class Calculadora {
             default: return;
         }
 
-        this.actual = (resultado === 'Error') ? 'Error' : String(resultado);
+        this.actual = String(resultado);
+        this.fase = resultado === 'Error' ? 'error' : 'resultado';
         this.anterior = '';
         this.operador = null;
         this.actualizarPantalla();
@@ -77,6 +81,6 @@ export class Calculadora {
 
     actualizarPantalla() {
         const anterior = this.anterior ? this.formatearNumero(this.anterior) + ' ' + (this.operador || '') : '';
-        this.alCambiar({ actual: this.formatearNumero(this.actual), anterior });
+        this.alCambiar({ actual: this.formatearNumero(this.actual), anterior, fase: this.fase });
     }
 }
