@@ -1,0 +1,3 @@
+# Reglas de cálculo
+
+Los resultados se redondean a 15 cifras significativas. El mismo valor redondeado se reutiliza en las operaciones siguientes. Los cocientes largos se redondean, por ejemplo, 1 ÷ 3 produce 0.333333333333333. Las operaciones encadenadas se calculan de izquierda a derecha.
