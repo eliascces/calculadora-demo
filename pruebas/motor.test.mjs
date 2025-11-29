@@ -36,3 +36,13 @@ test('redondea suma y diferencia decimal', () => {
   assert.equal(resolver('0.1', '+', '0.2').actual, '0.3')
   assert.equal(resolver('0.3', '-', '0.1').actual, '0.2')
 })
+
+test('reutiliza la precisión visible de productos y cocientes', () => {
+  assert.equal(resolver('0.7', '×', '0.8').actual, '0.56')
+  const c = resolver(1, '÷', 3)
+  assert.equal(c.actual, '0.333333333333333')
+  c.elegirOperacion('×')
+  ingresar(c, 3)
+  c.calcular()
+  assert.equal(c.actual, '0.999999999999999')
+})

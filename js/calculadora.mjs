@@ -49,13 +49,13 @@ export class Calculadora {
         switch (this.operador) {
             case '+': resultado = precision(valorAnterior + valorActual); break;
             case '-': resultado = precision(valorAnterior - valorActual); break;
-            case '×': resultado = valorAnterior * valorActual; break;
+            case '×': resultado = precision(valorAnterior * valorActual); break;
             case '÷':
                 if (valorActual === 0) {
                     resultado = 'Error';
                     break;
                 }
-                resultado = valorAnterior / valorActual; break;
+                resultado = precision(valorAnterior / valorActual); break;
             case '%': resultado = valorAnterior * (valorActual / 100); break;
             default: return;
         }
