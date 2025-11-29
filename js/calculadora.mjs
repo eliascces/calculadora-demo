@@ -1,3 +1,5 @@
+const precision = (valor) => Number(valor.toPrecision(15));
+
 export class Calculadora {
     constructor(alCambiar = () => {}) {
         this.alCambiar = alCambiar;
@@ -45,8 +47,8 @@ export class Calculadora {
 
         let resultado;
         switch (this.operador) {
-            case '+': resultado = valorAnterior + valorActual; break;
-            case '-': resultado = valorAnterior - valorActual; break;
+            case '+': resultado = precision(valorAnterior + valorActual); break;
+            case '-': resultado = precision(valorAnterior - valorActual); break;
             case '×': resultado = valorAnterior * valorActual; break;
             case '÷':
                 if (valorActual === 0) {

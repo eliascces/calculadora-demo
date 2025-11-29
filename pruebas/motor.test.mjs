@@ -31,3 +31,8 @@ test('opera con positivos y negativos', () => {
   const casos = [[2, '+', -3, '-1'], [-4, '-', 5, '-9'], [-3, '×', -4, '12'], [8, '÷', -2, '-4']]
   for (const [a, op, b, esperado] of casos) assert.equal(resolver(a, op, b).actual, esperado)
 })
+
+test('redondea suma y diferencia decimal', () => {
+  assert.equal(resolver('0.1', '+', '0.2').actual, '0.3')
+  assert.equal(resolver('0.3', '-', '0.1').actual, '0.2')
+})
