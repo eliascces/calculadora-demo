@@ -53,3 +53,10 @@ test('mantiene visible el primer punto decimal', () => {
   ingresar(c, '12..')
   assert.equal(pantalla.actual, '12.')
 })
+
+test('normaliza ceros sin perder el signo de una entrada nueva', () => {
+  const c = new Calculadora()
+  c.cambiarSigno()
+  ingresar(c, '02')
+  assert.equal(c.actual, '-2')
+})

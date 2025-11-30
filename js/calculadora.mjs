@@ -23,7 +23,9 @@ export class Calculadora {
     agregarNumero(numero) {
         if (numero === '.' && this.actual.includes('.')) return;
         this.fase = 'entrada';
-        if (this.actual === '0' && numero !== '.') this.actual = numero;
+        if ((this.actual === '0' || this.actual === '-0') && numero !== '.') {
+            this.actual = (this.actual.startsWith('-') ? '-' : '') + numero;
+        }
         else this.actual += numero;
         this.actualizarPantalla();
     }
@@ -68,7 +70,8 @@ export class Calculadora {
     }
 
     cambiarSigno() {
-        if (this.actual === '0' || this.actual === 'Error') return;
+        if (this.fase === 'error') return;
+        if (this.fase === 'operador') this.fase = 'entrada';
         if (this.actual.startsWith('-')) this.actual = this.actual.slice(1);
         else this.actual = '-' + this.actual;
         this.actualizarPantalla();
@@ -77,7 +80,7 @@ export class Calculadora {
     formatearNumero(cadenaNumero) {
         if (cadenaNumero === 'Error') return 'Error';
         const [parteEntera, decimal] = String(cadenaNumero).split('.');
-        const enteroFormateado = Number(parteEntera).toLocaleString();
+        const enteroFormateado = parteEntera === '-0' ? '-0' : Number(parteEntera).toLocaleString('es-PE');
         return decimal !== undefined ? enteroFormateado + '.' + decimal : enteroFormateado;
     }
 
