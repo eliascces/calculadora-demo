@@ -78,7 +78,7 @@ export class Calculadora {
         if (cadenaNumero === 'Error') return 'Error';
         const [parteEntera, decimal] = String(cadenaNumero).split('.');
         const enteroFormateado = Number(parteEntera).toLocaleString();
-        return decimal ? `${enteroFormateado}.${decimal}` : enteroFormateado;
+        return decimal !== undefined ? enteroFormateado + '.' + decimal : enteroFormateado;
     }
 
     actualizarPantalla() {

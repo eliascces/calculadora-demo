@@ -46,3 +46,10 @@ test('reutiliza la precisión visible de productos y cocientes', () => {
   c.calcular()
   assert.equal(c.actual, '0.999999999999999')
 })
+
+test('mantiene visible el primer punto decimal', () => {
+  let pantalla
+  const c = new Calculadora((estado) => { pantalla = estado })
+  ingresar(c, '12..')
+  assert.equal(pantalla.actual, '12.')
+})
