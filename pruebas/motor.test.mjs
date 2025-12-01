@@ -67,3 +67,9 @@ test('borrar el último dígito negativo muestra cero', () => {
   c.borrar()
   assert.equal(c.actual, '0')
 })
+
+test('un dígito tras el resultado inicia una nueva entrada', () => {
+  const c = resolver(2, '+', 3)
+  ingresar(c, 4)
+  assert.equal(c.actual, '4')
+})

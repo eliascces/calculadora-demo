@@ -21,6 +21,7 @@ export class Calculadora {
     }
 
     agregarNumero(numero) {
+        if (this.fase === 'resultado') this.actual = '0';
         if (numero === '.' && this.actual.includes('.')) return;
         this.fase = 'entrada';
         if ((this.actual === '0' || this.actual === '-0') && numero !== '.') {
