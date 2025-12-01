@@ -32,7 +32,7 @@ export class Calculadora {
     }
 
     elegirOperacion(operador) {
-        if (this.actual === '') return;
+        if (this.fase === 'error') return;
         if (this.anterior !== '') {
             this.calcular();
         }

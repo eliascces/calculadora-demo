@@ -73,3 +73,11 @@ test('un dígito tras el resultado inicia una nueva entrada', () => {
   ingresar(c, 4)
   assert.equal(c.actual, '4')
 })
+
+test('un operador tras el resultado usa el resultado anterior', () => {
+  const c = resolver(2, '+', 3)
+  c.elegirOperacion('×')
+  ingresar(c, 2)
+  c.calcular()
+  assert.equal(c.actual, '10')
+})
