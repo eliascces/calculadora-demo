@@ -60,3 +60,10 @@ test('normaliza ceros sin perder el signo de una entrada nueva', () => {
   ingresar(c, '02')
   assert.equal(c.actual, '-2')
 })
+
+test('borrar el último dígito negativo muestra cero', () => {
+  const c = new Calculadora()
+  ingresar(c, -7)
+  c.borrar()
+  assert.equal(c.actual, '0')
+})

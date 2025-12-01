@@ -15,8 +15,8 @@ export class Calculadora {
     }
 
     borrar() {
-        if (this.actual.length === 1) this.actual = '0';
-        else this.actual = this.actual.slice(0, -1);
+        const anterior = this.actual.slice(0, -1);
+        this.actual = anterior === '-' || anterior === '' ? '0' : anterior;
         this.actualizarPantalla();
     }
 
