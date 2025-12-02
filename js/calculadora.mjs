@@ -49,6 +49,7 @@ export class Calculadora {
     }
 
     calcular() {
+        if (this.fase === 'operador') return;
         const valorAnterior = parseFloat(this.anterior);
         const valorActual = parseFloat(this.actual);
         if (isNaN(valorAnterior) || isNaN(valorActual)) return;

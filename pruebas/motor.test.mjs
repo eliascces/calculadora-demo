@@ -91,3 +91,16 @@ test('sustituye un operador antes de ingresar el segundo número', () => {
   c.calcular()
   assert.equal(c.actual, '4')
 })
+
+test('encadena de izquierda a derecha y espera un segundo número', () => {
+  const c = new Calculadora()
+  ingresar(c, 2)
+  c.elegirOperacion('+')
+  c.calcular()
+  assert.equal(c.operador, '+')
+  ingresar(c, 3)
+  c.elegirOperacion('×')
+  ingresar(c, 4)
+  c.calcular()
+  assert.equal(c.actual, '20')
+})
