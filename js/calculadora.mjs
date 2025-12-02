@@ -33,6 +33,11 @@ export class Calculadora {
 
     elegirOperacion(operador) {
         if (this.fase === 'error') return;
+        if (this.fase === 'operador') {
+            this.operador = operador;
+            this.actualizarPantalla();
+            return;
+        }
         if (this.anterior !== '') {
             this.calcular();
         }

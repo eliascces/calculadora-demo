@@ -81,3 +81,13 @@ test('un operador tras el resultado usa el resultado anterior', () => {
   c.calcular()
   assert.equal(c.actual, '10')
 })
+
+test('sustituye un operador antes de ingresar el segundo número', () => {
+  const c = new Calculadora()
+  ingresar(c, 8)
+  c.elegirOperacion('×')
+  c.elegirOperacion('÷')
+  ingresar(c, 2)
+  c.calcular()
+  assert.equal(c.actual, '4')
+})
