@@ -33,17 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (accion === 'borrar') calculadora.limpiar();
         else if (accion === 'cambiar-signo') calculadora.cambiarSigno();
-        else if (accion === 'porcentaje') {
-            if (calculadora.anterior && calculadora.operador) {
-                const valorAnterior = parseFloat(calculadora.anterior) || 0;
-                const valorActual = parseFloat(calculadora.actual) || 0;
-                calculadora.actual = String(valorAnterior * (valorActual / 100));
-                calculadora.actualizarPantalla();
-            } else {
-                calculadora.actual = String((parseFloat(calculadora.actual) || 0) / 100);
-                calculadora.actualizarPantalla();
-            }
-        }
+        else if (accion === 'porcentaje') calculadora.aplicarPorcentaje();
         else if (accion === 'igual') calculadora.calcular();
         else if (operador) calculadora.elegirOperacion(operador);
         else if (valor === '.') calculadora.agregarNumero('.');
@@ -73,8 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         else if (e.key === '%') {
             sistemaSonido.reproducir('click');
-            calculadora.actual = String((parseFloat(calculadora.actual) || 0) / 100);
-            calculadora.actualizarPantalla();
+            calculadora.aplicarPorcentaje();
         }
     });
 

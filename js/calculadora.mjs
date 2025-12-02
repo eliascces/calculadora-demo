@@ -76,6 +76,12 @@ export class Calculadora {
         this.actualizarPantalla();
     }
 
+    aplicarPorcentaje() {
+        if (this.fase === 'error' || this.fase === 'operador') return;
+        this.actual = String(precision(Number(this.actual) / 100));
+        this.actualizarPantalla();
+    }
+
     cambiarSigno() {
         if (this.fase === 'error') return;
         if (this.fase === 'operador') this.fase = 'entrada';
