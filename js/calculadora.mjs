@@ -78,7 +78,9 @@ export class Calculadora {
 
     aplicarPorcentaje() {
         if (this.fase === 'error' || this.fase === 'operador') return;
-        this.actual = String(precision(Number(this.actual) / 100));
+        const fraccion = Number(this.actual) / 100;
+        const relativo = this.operador === '+' || this.operador === '-';
+        this.actual = String(precision(relativo ? Number(this.anterior) * fraccion : fraccion));
         this.actualizarPantalla();
     }
 

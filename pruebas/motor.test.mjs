@@ -104,3 +104,18 @@ test('encadena de izquierda a derecha y espera un segundo número', () => {
   c.calcular()
   assert.equal(c.actual, '20')
 })
+
+function porcentaje(operador) {
+  const c = new Calculadora()
+  ingresar(c, 200)
+  c.elegirOperacion(operador)
+  ingresar(c, 10)
+  c.aplicarPorcentaje()
+  c.calcular()
+  return c.actual
+}
+
+test('suma y resta porcentajes relativos al primer valor', () => {
+  assert.equal(porcentaje('+'), '220')
+  assert.equal(porcentaje('-'), '180')
+})
