@@ -119,3 +119,8 @@ test('suma y resta porcentajes relativos al primer valor', () => {
   assert.equal(porcentaje('+'), '220')
   assert.equal(porcentaje('-'), '180')
 })
+
+test('multiplica y divide por el porcentaje como fracción', () => {
+  assert.equal(porcentaje('×'), '20')
+  assert.equal(porcentaje('÷'), '2000')
+})

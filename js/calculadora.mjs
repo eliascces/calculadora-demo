@@ -65,7 +65,6 @@ export class Calculadora {
                     break;
                 }
                 resultado = precision(valorAnterior / valorActual); break;
-            case '%': resultado = valorAnterior * (valorActual / 100); break;
             default: return;
         }
 

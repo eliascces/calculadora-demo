@@ -3,3 +3,5 @@
 Los resultados se redondean a 15 cifras significativas. El mismo valor redondeado se reutiliza en las operaciones siguientes. Los cocientes largos se redondean, por ejemplo, 1 ÷ 3 produce 0.333333333333333. Las operaciones encadenadas se calculan de izquierda a derecha.
 
 Pulsar igual con un operador pendiente conserva el cálculo hasta que se introduzca el segundo número.
+
+10 % equivale a 0.1. En suma y resta se aplica al primer número. En multiplicación y división se usa como fracción.
