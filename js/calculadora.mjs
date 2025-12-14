@@ -11,6 +11,7 @@ export class Calculadora {
         this.anterior = '';
         this.operador = null;
         this.fase = 'entrada';
+        this.mensaje = '';
         this.actualizarPantalla();
     }
 
@@ -61,8 +62,8 @@ export class Calculadora {
             case '×': resultado = precision(valorAnterior * valorActual); break;
             case '÷':
                 if (valorActual === 0) {
-                    resultado = 'Error';
-                    break;
+                    this.indicarError('No se puede dividir por cero');
+                    return;
                 }
                 resultado = precision(valorAnterior / valorActual); break;
             default: return;
@@ -72,6 +73,15 @@ export class Calculadora {
         this.fase = resultado === 'Error' ? 'error' : 'resultado';
         this.anterior = '';
         this.operador = null;
+        this.actualizarPantalla();
+    }
+
+    indicarError(mensaje) {
+        this.actual = 'Error';
+        this.anterior = '';
+        this.operador = null;
+        this.fase = 'error';
+        this.mensaje = mensaje;
         this.actualizarPantalla();
     }
 
@@ -92,7 +102,7 @@ export class Calculadora {
     }
 
     formatearNumero(cadenaNumero) {
-        if (cadenaNumero === 'Error') return 'Error';
+        if (cadenaNumero === 'Error') return this.mensaje;
         const [parteEntera, decimal] = String(cadenaNumero).split('.');
         const enteroFormateado = parteEntera === '-0' ? '-0' : Number(parteEntera).toLocaleString('es-PE');
         return decimal !== undefined ? enteroFormateado + '.' + decimal : enteroFormateado;

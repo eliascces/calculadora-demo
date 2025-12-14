@@ -124,3 +124,9 @@ test('multiplica y divide por el porcentaje como fracción', () => {
   assert.equal(porcentaje('×'), '20')
   assert.equal(porcentaje('÷'), '2000')
 })
+
+test('avisa que no se puede dividir por cero', () => {
+  const c = resolver(1, '÷', 0)
+  assert.equal(c.fase, 'error')
+  assert.equal(c.mensaje, 'No se puede dividir por cero')
+})
