@@ -1,76 +1,50 @@
 import { Calculadora } from './calculadora.mjs';
-
 import { SistemaSonido, SistemaAnimaciones } from './ambiente.js';
 
-//Inicialización cuando el DOM esté listo
-document.addEventListener('DOMContentLoaded', function() {
-    const elementoAnterior = document.getElementById('anterior');
-    const elementoActual = document.getElementById('actual');
-    const calculadora = new Calculadora(({ anterior, actual }) => {
-        elementoAnterior.textContent = anterior;
-        elementoActual.textContent = actual;
-    });
+const pantalla = document.querySelector('.pantalla');
+const anterior = document.querySelector('#anterior');
+const actual = document.querySelector('#actual');
+const teclado = document.querySelector('.botones');
 
-
-    const sistemaSonido = new SistemaSonido();
-    if (typeof globalThis.anime === 'function') new SistemaAnimaciones(sistemaSonido);
-
-    document.querySelector('.botones').addEventListener('click', (e) => {
-        const objetivo = e.target;
-        if (objetivo.tagName !== 'BUTTON') return;
-
-        const accion = objetivo.dataset.accion;
-        const operador = objetivo.dataset.operador;
-        const valor = objetivo.textContent;
-
-        if (accion === 'igual') {
-            sistemaSonido.reproducir('igual');
-        } else if (operador) {
-            sistemaSonido.reproducir('operacion');
-        } else if (valor !== 'C' && valor !== '±' && valor !== '%') {
-            sistemaSonido.reproducir('click');
-        }
-
-        if (accion === 'borrar') calculadora.limpiar();
-        else if (accion === 'cambiar-signo') calculadora.cambiarSigno();
-        else if (accion === 'porcentaje') calculadora.aplicarPorcentaje();
-        else if (accion === 'igual') calculadora.calcular();
-        else if (operador) calculadora.elegirOperacion(operador);
-        else if (valor === '.') calculadora.agregarNumero('.');
-        else if (/^\d$/.test(valor)) calculadora.agregarNumero(valor);
-    });
-
-    //Soporte para teclado
-    window.addEventListener('keydown', (e) => {
-        if (e.key >= '0' && e.key <= '9') {
-            sistemaSonido.reproducir('click');
-            calculadora.agregarNumero(e.key);
-        }
-        else if (e.key === '.') {
-            sistemaSonido.reproducir('click');
-            calculadora.agregarNumero('.');
-        }
-        else if (e.key === 'Backspace') calculadora.borrar();
-        else if (e.key === 'Escape') calculadora.limpiar();
-        else if (e.key === 'Enter' || e.key === '=') {
-            sistemaSonido.reproducir('igual');
-            calculadora.calcular();
-        }
-        else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
-            sistemaSonido.reproducir('operacion');
-            const mapaOperadores = { '*': '×', '/': '÷' };
-            calculadora.elegirOperacion(mapaOperadores[e.key] || e.key);
-        }
-        else if (e.key === '%') {
-            sistemaSonido.reproducir('click');
-            calculadora.aplicarPorcentaje();
-        }
-    });
-
-    //Reanudar AudioContext al primer clic si está suspendido
-    document.body.addEventListener('click', function() {
-        if (sistemaSonido.audioContext && sistemaSonido.audioContext.state === 'suspended') {
-            sistemaSonido.audioContext.resume();
-        }
-    }, { once: true });
+const calculadora = new Calculadora((estado) => {
+    anterior.textContent = estado.anterior;
+    actual.textContent = estado.actual;
+    pantalla.dataset.fase = estado.fase;
 });
+const sonido = new SistemaSonido();
+if (typeof globalThis.anime === 'function') new SistemaAnimaciones(sonido);
+
+function despachar(accion, valor) {
+    switch (accion) {
+        case 'digito': calculadora.agregarNumero(valor); sonido.reproducir('click'); break;
+        case 'operador': calculadora.elegirOperacion(valor); sonido.reproducir('operacion'); break;
+        case 'igual': calculadora.calcular(); sonido.reproducir('igual'); break;
+        case 'borrar': calculadora.limpiar(); break;
+        case 'retroceso': calculadora.borrar(); break;
+        case 'cambiar-signo': calculadora.cambiarSigno(); break;
+        case 'porcentaje': calculadora.aplicarPorcentaje(); break;
+    }
+}
+
+teclado.addEventListener('click', (evento) => {
+    const boton = evento.target.closest('button');
+    if (!boton) return;
+    const { accion, operador } = boton.dataset;
+    if (accion) despachar(accion);
+    else if (operador) despachar('operador', operador);
+    else despachar('digito', boton.textContent.trim());
+});
+
+const equivalencias = { '*':'×', '/':'÷', '+':'+', '-':'-' };
+const acciones = { Enter:'igual', '=':'igual', Escape:'borrar', Backspace:'retroceso', '%':'porcentaje' };
+
+window.addEventListener('keydown', (evento) => {
+    const tecla = evento.key;
+    if (/^[0-9.]$/.test(tecla)) despachar('digito', tecla);
+    else if (equivalencias[tecla]) despachar('operador', equivalencias[tecla]);
+    else if (acciones[tecla]) despachar(acciones[tecla]);
+});
+
+document.body.addEventListener('click', () => {
+    if (sonido.audioContext?.state === 'suspended') sonido.audioContext.resume().catch(() => {});
+}, { once:true });
