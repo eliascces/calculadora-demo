@@ -137,3 +137,17 @@ test('empieza de nuevo al escribir tras el error', () => {
   assert.equal(c.actual, '5')
   assert.equal(c.fase, 'entrada')
 })
+
+test('limita entrada y permite recuperarse de un resultado enorme', () => {
+  const c = new Calculadora()
+  ingresar(c, '1234567890123456')
+  assert.equal(c.actual, '123456789012345')
+  for (let paso = 0; paso < 8 && c.fase !== 'error'; paso++) {
+    c.elegirOperacion('×')
+    ingresar(c, '999999999999999')
+    c.calcular()
+  }
+  assert.equal(c.mensaje, 'Resultado fuera de rango')
+  ingresar(c, 2)
+  assert.equal(c.actual, '2')
+})

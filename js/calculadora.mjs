@@ -26,6 +26,7 @@ export class Calculadora {
         if (this.fase === 'error') this.limpiar();
         if (this.fase === 'resultado') this.actual = '0';
         if (numero === '.' && this.actual.includes('.')) return;
+        if (numero !== '.' && this.actual.replace(/[^0-9]/g, '').length >= 15) return;
         this.fase = 'entrada';
         if ((this.actual === '0' || this.actual === '-0') && numero !== '.') {
             this.actual = (this.actual.startsWith('-') ? '-' : '') + numero;
@@ -71,8 +72,12 @@ export class Calculadora {
             default: return;
         }
 
+        if (!Number.isFinite(resultado) || Math.abs(resultado) >= 1e100) {
+            this.indicarError('Resultado fuera de rango');
+            return;
+        }
         this.actual = String(resultado);
-        this.fase = resultado === 'Error' ? 'error' : 'resultado';
+        this.fase = 'resultado';
         this.anterior = '';
         this.operador = null;
         this.actualizarPantalla();
@@ -105,7 +110,10 @@ export class Calculadora {
 
     formatearNumero(cadenaNumero) {
         if (cadenaNumero === 'Error') return this.mensaje;
-        const [parteEntera, decimal] = String(cadenaNumero).split('.');
+        const texto = String(cadenaNumero);
+        if (texto.includes('e')) return texto;
+        if (this.fase === 'resultado' && Math.abs(Number(texto)) >= 1e15) return Number(texto).toExponential(9).replace(/0+e/, 'e').replace('.e', 'e');
+        const [parteEntera, decimal] = texto.split('.');
         const enteroFormateado = parteEntera === '-0' ? '-0' : Number(parteEntera).toLocaleString('es-PE');
         return decimal !== undefined ? enteroFormateado + '.' + decimal : enteroFormateado;
     }
