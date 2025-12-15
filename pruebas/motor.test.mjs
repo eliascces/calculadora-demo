@@ -130,3 +130,10 @@ test('avisa que no se puede dividir por cero', () => {
   assert.equal(c.fase, 'error')
   assert.equal(c.mensaje, 'No se puede dividir por cero')
 })
+
+test('empieza de nuevo al escribir tras el error', () => {
+  const c = resolver(1, '÷', 0)
+  ingresar(c, 5)
+  assert.equal(c.actual, '5')
+  assert.equal(c.fase, 'entrada')
+})

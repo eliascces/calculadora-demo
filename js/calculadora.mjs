@@ -16,12 +16,14 @@ export class Calculadora {
     }
 
     borrar() {
+        if (this.fase === 'error') return this.limpiar();
         const anterior = this.actual.slice(0, -1);
         this.actual = anterior === '-' || anterior === '' ? '0' : anterior;
         this.actualizarPantalla();
     }
 
     agregarNumero(numero) {
+        if (this.fase === 'error') this.limpiar();
         if (this.fase === 'resultado') this.actual = '0';
         if (numero === '.' && this.actual.includes('.')) return;
         this.fase = 'entrada';
