@@ -7,3 +7,5 @@ Pulsar igual con un operador pendiente conserva el cálculo hasta que se introdu
 10 % equivale a 0.1. En suma y resta se aplica al primer número. En multiplicación y división se usa como fracción.
 
 La entrada admite 15 dígitos. Los resultados grandes se muestran en formato científico y el rango termina en 10 elevado a 100.
+
+El teclado numérico admite punto o coma. Al escribir se muestra el punto decimal.

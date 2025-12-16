@@ -39,7 +39,9 @@ const equivalencias = { '*':'×', '/':'÷', '+':'+', '-':'-' };
 const acciones = { Enter:'igual', '=':'igual', Escape:'borrar', Backspace:'retroceso', '%':'porcentaje' };
 
 window.addEventListener('keydown', (evento) => {
-    const tecla = evento.key;
+    if (evento.ctrlKey || evento.altKey || evento.metaKey || evento.isComposing
+        || evento.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const tecla = evento.key === ',' ? '.' : evento.key;
     if (/^[0-9.]$/.test(tecla)) despachar('digito', tecla);
     else if (equivalencias[tecla]) despachar('operador', equivalencias[tecla]);
     else if (acciones[tecla]) despachar(acciones[tecla]);
