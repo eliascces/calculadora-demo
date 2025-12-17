@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="control-sonido">
-        <button id="btn-sonido" class="btn-sonido">🔊</button>
+        <button id="btn-sonido" class="btn-sonido" aria-label="Sonido" aria-pressed="true">🔊</button>
     </div>
 
     <div class="contenedor-calculadora">
@@ -18,29 +18,29 @@
                 <div id="actual" class="operacion-actual">0</div>
             </div>
             <div class="botones">
-                <button type="button" class="btn btn-borrar" data-accion="borrar">C</button>
-                <button type="button" class="btn btn-operacion" data-accion="cambiar-signo">±</button>
-                <button type="button" class="btn btn-operacion" data-accion="porcentaje">%</button>
-                <button type="button" class="btn btn-operacion" data-operador="÷">÷</button>
+                <button type="button" class="btn btn-borrar" data-accion="borrar" aria-label="Limpiar">C</button>
+                <button type="button" class="btn btn-operacion" data-accion="cambiar-signo" aria-label="Cambiar signo">±</button>
+                <button type="button" class="btn btn-operacion" data-accion="porcentaje" aria-label="Porcentaje">%</button>
+                <button type="button" class="btn btn-operacion" data-operador="÷" aria-label="Dividir">÷</button>
 
                 <button type="button" class="btn btn-numero">7</button>
                 <button type="button" class="btn btn-numero">8</button>
                 <button type="button" class="btn btn-numero">9</button>
-                <button type="button" class="btn btn-operacion" data-operador="×">×</button>
+                <button type="button" class="btn btn-operacion" data-operador="×" aria-label="Multiplicar">×</button>
 
                 <button type="button" class="btn btn-numero">4</button>
                 <button type="button" class="btn btn-numero">5</button>
                 <button type="button" class="btn btn-numero">6</button>
-                <button type="button" class="btn btn-operacion" data-operador="-">-</button>
+                <button type="button" class="btn btn-operacion" data-operador="-" aria-label="Restar">-</button>
 
                 <button type="button" class="btn btn-numero">1</button>
                 <button type="button" class="btn btn-numero">2</button>
                 <button type="button" class="btn btn-numero">3</button>
-                <button type="button" class="btn btn-operacion" data-operador="+">+</button>
+                <button type="button" class="btn btn-operacion" data-operador="+" aria-label="Sumar">+</button>
 
                 <button type="button" class="btn btn-numero btn-cero">0</button>
                 <button type="button" class="btn btn-numero">.</button>
-                <button type="button" class="btn btn-igual" data-accion="igual">=</button>
+                <button type="button" class="btn btn-igual" data-accion="igual" aria-label="Igual">=</button>
             </div>
         </div>
     </div>

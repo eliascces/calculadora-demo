@@ -20,6 +20,7 @@ export class SistemaSonido {
             this.sonidoActivado = !this.sonidoActivado;
             btnSonido.textContent = this.sonidoActivado ? '🔊' : '🔇';
             btnSonido.classList.toggle('muted', !this.sonidoActivado);
+            btnSonido.setAttribute('aria-pressed', String(this.sonidoActivado));
             if (this.sonidoActivado && this.audioContext && this.audioContext.state === 'suspended') {
                 this.audioContext.resume();
             }
