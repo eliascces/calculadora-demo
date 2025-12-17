@@ -42,6 +42,8 @@ window.addEventListener('keydown', (evento) => {
     if (evento.ctrlKey || evento.altKey || evento.metaKey || evento.isComposing
         || evento.target.closest?.('input, textarea, select, [contenteditable]')) return;
     const tecla = evento.key === ',' ? '.' : evento.key;
+    if (tecla === 'Enter' && evento.target.closest?.('button') && !teclado.contains(evento.target)) return;
+    if (/^[0-9.]$/.test(tecla) || equivalencias[tecla] || acciones[tecla]) evento.preventDefault();
     if (/^[0-9.]$/.test(tecla)) despachar('digito', tecla);
     else if (equivalencias[tecla]) despachar('operador', equivalencias[tecla]);
     else if (acciones[tecla]) despachar(acciones[tecla]);
