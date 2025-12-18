@@ -5,11 +5,14 @@ const pantalla = document.querySelector('.pantalla');
 const anterior = document.querySelector('#anterior');
 const actual = document.querySelector('#actual');
 const teclado = document.querySelector('.botones');
+const aviso = document.querySelector('#aviso-calculo');
 
 const calculadora = new Calculadora((estado) => {
     anterior.textContent = estado.anterior;
     actual.textContent = estado.actual;
     pantalla.dataset.fase = estado.fase;
+    aviso.textContent = estado.fase === 'resultado' ? 'Resultado: ' + estado.actual
+        : estado.fase === 'error' ? estado.actual : '';
 });
 const sonido = new SistemaSonido();
 if (typeof globalThis.anime === 'function') new SistemaAnimaciones(sonido);
