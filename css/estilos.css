@@ -315,3 +315,9 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #7657ef; outlin
 .btn-borrar { background: #78405c; }
 .btn-igual:hover { background: #1c6135; }
 .btn-borrar:hover { background: #63344a; }
+
+@media (max-width: 380px) {
+    body { padding-inline: 12px; }
+    .botones { gap: 8px; }
+    .btn { min-height: 44px; }
+}
