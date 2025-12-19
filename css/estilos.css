@@ -321,3 +321,6 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #7657ef; outlin
     .botones { gap: 8px; }
     .btn { min-height: 44px; }
 }
+
+body { overflow-x: clip; overflow-y: auto; }
+@media (max-height: 520px) { body { align-items: flex-start; padding-block: 56px 20px; } }
