@@ -7,11 +7,14 @@
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <div class="control-sonido">
-        <button id="btn-sonido" class="btn-sonido" aria-label="Sonido" aria-pressed="true">🔊</button>
-    </div>
-
-    <div class="contenedor-calculadora">
+    <header class="barra">
+        <div class="marca">
+            <span class="marca-signo" aria-hidden="true">=</span>
+            <h1>Calculadora <span>Demo</span></h1>
+        </div>
+    </header>
+    <main class="escenario">
+        <div class="contenedor-calculadora">
         <div id="app-calculadora" class="calculadora">
             <div class="pantalla">
                 <div id="anterior" class="operacion-anterior"></div>
@@ -44,7 +47,11 @@
                 <button type="button" class="btn btn-igual" data-accion="igual" aria-label="Igual">=</button>
             </div>
         </div>
-    </div>
+        <div class="preferencias" aria-label="Preferencias">
+            <button type="button" id="btn-sonido" class="btn-sonido" aria-label="Sonido" aria-pressed="true">🔊</button>
+        </div>
+        </div>
+    </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script type="module" src="js/principal.js"></script>
 </body>
