@@ -55,3 +55,10 @@ window.addEventListener('keydown', (evento) => {
 document.body.addEventListener('click', () => {
     if (sonido.audioContext?.state === 'suspended') sonido.audioContext.resume().catch(() => {});
 }, { once:true });
+
+const botonesTema = [...document.querySelectorAll('[data-elegir-tema]')];
+function aplicarTema(tema) {
+    document.documentElement.dataset.tema = tema;
+    for (const boton of botonesTema) boton.setAttribute('aria-pressed', String(boton.dataset.elegirTema === tema));
+}
+for (const boton of botonesTema) boton.addEventListener('click', () => aplicarTema(boton.dataset.elegirTema));

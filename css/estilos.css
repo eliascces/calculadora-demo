@@ -167,3 +167,21 @@ button, summary { touch-action: manipulation; }
     .pantalla { height: 92px; }
     .btn { min-height: 44px; }
 }
+
+.temas {
+    display: flex;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--superficie);
+}
+.temas button {
+    padding: 6px 11px;
+    min-height: 38px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    font-weight: 600;
+}
+.temas button[aria-pressed="true"] { color: var(--pantalla-tinta); background: var(--caja); }
+.temas button:focus-visible { outline-offset: 1px; }
