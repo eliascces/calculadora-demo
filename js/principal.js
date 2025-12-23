@@ -1,3 +1,4 @@
+import { leerPreferencia, guardarPreferencia } from './preferencias.js';
 import { Calculadora } from './calculadora.mjs';
 import { SistemaSonido, SistemaAnimaciones } from './ambiente.js';
 
@@ -61,4 +62,9 @@ function aplicarTema(tema) {
     document.documentElement.dataset.tema = tema;
     for (const boton of botonesTema) boton.setAttribute('aria-pressed', String(boton.dataset.elegirTema === tema));
 }
-for (const boton of botonesTema) boton.addEventListener('click', () => aplicarTema(boton.dataset.elegirTema));
+const preferido = leerPreferencia('tema', 'gatitos');
+aplicarTema(preferido === 'espacio' ? 'espacio' : 'gatitos');
+for (const boton of botonesTema) boton.addEventListener('click', () => {
+    aplicarTema(boton.dataset.elegirTema);
+    guardarPreferencia('tema', boton.dataset.elegirTema);
+});
