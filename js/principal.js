@@ -1,4 +1,4 @@
-import { leerPreferencia, guardarPreferencia } from './preferencias.js';
+import { iniciarTema } from './tema.js';
 import { Calculadora } from './calculadora.mjs';
 import { SistemaSonido, SistemaAnimaciones } from './ambiente.js';
 
@@ -56,15 +56,4 @@ window.addEventListener('keydown', (evento) => {
 document.body.addEventListener('click', () => {
     if (sonido.audioContext?.state === 'suspended') sonido.audioContext.resume().catch(() => {});
 }, { once:true });
-
-const botonesTema = [...document.querySelectorAll('[data-elegir-tema]')];
-function aplicarTema(tema) {
-    document.documentElement.dataset.tema = tema;
-    for (const boton of botonesTema) boton.setAttribute('aria-pressed', String(boton.dataset.elegirTema === tema));
-}
-const preferido = leerPreferencia('tema', 'gatitos');
-aplicarTema(preferido === 'espacio' ? 'espacio' : 'gatitos');
-for (const boton of botonesTema) boton.addEventListener('click', () => {
-    aplicarTema(boton.dataset.elegirTema);
-    guardarPreferencia('tema', boton.dataset.elegirTema);
-});
+iniciarTema();
