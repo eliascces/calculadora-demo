@@ -185,3 +185,37 @@ button, summary { touch-action: manipulation; }
 }
 .temas button[aria-pressed="true"] { color: var(--pantalla-tinta); background: var(--caja); }
 .temas button:focus-visible { outline-offset: 1px; }
+
+.paisaje {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, transparent 34%, var(--suelo) 88%);
+}
+.paisaje span {
+    position: absolute;
+    width: 189px;
+    height: 49px;
+    border-radius: 55% 50% 34px 35px;
+    background: #fff5ee;
+    opacity: .8;
+}
+.paisaje span::before, .paisaje span::after {
+    position: absolute;
+    content: "";
+    bottom: 9px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: inherit;
+}
+.paisaje span::before { left: 33px; }
+.paisaje span::after { left: 76px; width: 88px; height: 86px; }
+.paisaje span:first-child { top: 23%; left: max(2%, calc(50% - 490px)); }
+.paisaje span:last-child { top: 48%; right: max(3%, calc(50% - 490px)); transform: scale(.68); }
+@media (max-width: 660px) {
+    .paisaje span:first-child { top: 29%; left: -95px; }
+    .paisaje span:last-child { top: 68%; right: -90px; }
+}
