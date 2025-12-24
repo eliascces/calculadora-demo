@@ -1,6 +1,7 @@
 import { iniciarTema } from './tema.js';
 import { Calculadora } from './calculadora.mjs';
-import { SistemaSonido, SistemaAnimaciones } from './ambiente.js';
+import { SistemaSonido } from './ambiente.js';
+import { Escena } from './escena.js';
 
 const pantalla = document.querySelector('.pantalla');
 const anterior = document.querySelector('#anterior');
@@ -16,7 +17,7 @@ const calculadora = new Calculadora((estado) => {
         : estado.fase === 'error' ? estado.actual : '';
 });
 const sonido = new SistemaSonido();
-if (typeof globalThis.anime === 'function') new SistemaAnimaciones(sonido);
+const escena = new Escena(sonido);
 
 function despachar(accion, valor) {
     switch (accion) {

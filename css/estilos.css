@@ -219,3 +219,31 @@ button, summary { touch-action: manipulation; }
     .paisaje span:first-child { top: 29%; left: -95px; }
     .paisaje span:last-child { top: 68%; right: -90px; }
 }
+
+.mascota {
+    position: absolute;
+    z-index: 1;
+    top: min(44%, 350px);
+    left: calc(50% + 250px);
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    padding: 0;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: var(--superficie);
+}
+.mascota-figura { font-size: 3.15rem; line-height: 1; }
+@media (max-width: 740px) {
+    .mascota {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 0 auto 12px;
+        width: 53px;
+        height: 53px;
+        border-radius: 12px;
+    }
+    .mascota-figura { font-size: 2rem; }
+}
