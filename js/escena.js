@@ -8,6 +8,15 @@ export class Escena {
         this.figura = this.boton.querySelector('.mascota-figura');
         this.indice = 0;
         this.boton.addEventListener('click', () => this.reaccionar());
+        document.addEventListener('cambiar-tema', () => this.actualizarTema());
+        this.actualizarTema();
+    }
+
+    actualizarTema() {
+        const espacio = document.documentElement.dataset.tema === 'espacio';
+        this.boton.setAttribute('aria-label', espacio ? 'Saludar al gato astronauta' : 'Saludar al gatito');
+        this.indice = 0;
+        this.figura.textContent = caritas[0];
     }
 
     reaccionar() {

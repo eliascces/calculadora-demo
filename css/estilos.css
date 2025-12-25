@@ -274,3 +274,13 @@ button, summary { touch-action: manipulation; }
 }
 [data-tema="espacio"] .paisaje span { display: none; }
 [data-tema="espacio"] .calculadora { box-shadow: 0 20px 48px #0b0a2099; }
+
+[data-tema="espacio"] .mascota-figura {
+    padding: 6px;
+    border: 2px solid #bcadf8;
+    border-radius: 50%;
+    background: #69568b;
+}
+@media (max-width: 740px) {
+    [data-tema="espacio"] .mascota-figura { padding: 3px; }
+}
