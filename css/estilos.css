@@ -247,3 +247,30 @@ button, summary { touch-action: manipulation; }
     }
     .mascota-figura { font-size: 2rem; }
 }
+
+:root[data-tema="espacio"] {
+    color-scheme: dark;
+    --cielo: #14172e;
+    --suelo: #11142a;
+    --tinta: #f4edff;
+    --texto-suave: #cac0ed;
+    --superficie: #20233d;
+    --borde: #565478;
+    --caja: #2b2b4a;
+    --pantalla: #141327;
+    --pantalla-tinta: #f7f1ff;
+    --pantalla-suave: #c8bcea;
+    --tecla: #3e4062;
+    --tecla-tinta: #f9f1ff;
+    --tecla-op: #515071;
+    --tecla-borrar: #653e61;
+    --igual: #c0a4fa;
+    --igual-tinta: #231238;
+    --foco: #e2bfff;
+    --foco-tecla: #ffedf9;
+}
+[data-tema="espacio"] .paisaje {
+    background: linear-gradient(180deg, #14172e20, #11142a00 55%, #11142a), url('../assets/orbita.webp') center 42% / cover no-repeat;
+}
+[data-tema="espacio"] .paisaje span { display: none; }
+[data-tema="espacio"] .calculadora { box-shadow: 0 20px 48px #0b0a2099; }
