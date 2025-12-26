@@ -284,3 +284,8 @@ button, summary { touch-action: manipulation; }
 @media (max-width: 740px) {
     [data-tema="espacio"] .mascota-figura { padding: 3px; }
 }
+
+@media (max-width: 740px) {
+    [data-tema="espacio"] .paisaje { background-position: 63% top; background-size: auto 430px; }
+    [data-tema="espacio"] .escenario { background: var(--suelo); }
+}
