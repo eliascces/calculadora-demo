@@ -19,6 +19,14 @@ export class Escena {
         this.figura.textContent = caritas[0];
     }
 
+    confirmar() {
+        if (document.documentElement.dataset.tema !== 'espacio') return;
+        this.boton.animate([
+            { boxShadow:'0 0 0 0 #d1adf999' },
+            { boxShadow:'0 0 0 17px #d1adf900' },
+        ], { duration:420, easing:'ease-out' });
+    }
+
     reaccionar() {
         this.indice = (this.indice + 1) % caritas.length;
         this.figura.textContent = caritas[this.indice];

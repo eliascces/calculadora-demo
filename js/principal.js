@@ -23,7 +23,13 @@ function despachar(accion, valor) {
     switch (accion) {
         case 'digito': calculadora.agregarNumero(valor); sonido.reproducir('click'); break;
         case 'operador': calculadora.elegirOperacion(valor); sonido.reproducir('operacion'); break;
-        case 'igual': calculadora.calcular(); sonido.reproducir('igual'); break;
+        case 'igual': {
+            const pendiente = calculadora.fase === 'entrada' && calculadora.operador;
+            calculadora.calcular();
+            sonido.reproducir('igual');
+            if (pendiente && calculadora.fase === 'resultado') escena.confirmar();
+            break;
+        }
         case 'borrar': calculadora.limpiar(); break;
         case 'retroceso': calculadora.borrar(); break;
         case 'cambiar-signo': calculadora.cambiarSigno(); break;
