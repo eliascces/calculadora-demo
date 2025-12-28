@@ -20,3 +20,7 @@ Se reprodujeron los casos mediante el teclado en pantalla y los manejadores orig
 - El audio se representa con un emoji sin nombre descriptivo. Los nombres del teclado deben describir las acciones.
 - El cuerpo bloquea el desplazamiento vertical. En una ventana baja el teclado puede quedar fuera del área navegable.
 - Los gatos en movimiento son parte del carácter del proyecto. El teclado necesita un área libre y una opción de concentración.
+
+## Revisión de los dos temas
+
+Se comprobó la operación 42 + 23 en Gatitos y Espacio a 1280 × 800 y 375 × 812. El fondo queda detrás de los controles. En móvil el teclado va primero y la mascota se mueve debajo. La tipografía local se sirve con el tipo de archivo correspondiente.
