@@ -1,3 +1,4 @@
+import { leerPreferencia, guardarPreferencia } from './preferencias.js';
 import { iniciarTema } from './tema.js';
 import { Calculadora } from './calculadora.mjs';
 import { SistemaSonido } from './ambiente.js';
@@ -64,3 +65,17 @@ document.body.addEventListener('click', () => {
     if (sonido.audioContext?.state === 'suspended') sonido.audioContext.resume().catch(() => {});
 }, { once:true });
 iniciarTema();
+
+const concentracion = document.querySelector('#concentracion');
+function aplicarConcentracion(activa) {
+    concentracion.setAttribute('aria-pressed', String(activa));
+    document.documentElement.dataset.concentracion = String(activa);
+    escena.boton.hidden = activa;
+    sonido.enConcentracion = activa;
+}
+aplicarConcentracion(leerPreferencia('concentracion', false) === true);
+concentracion.addEventListener('click', () => {
+    const activa = concentracion.getAttribute('aria-pressed') !== 'true';
+    aplicarConcentracion(activa);
+    guardarPreferencia('concentracion', activa);
+});

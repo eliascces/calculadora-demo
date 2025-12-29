@@ -21,7 +21,7 @@ export class Escena {
     }
 
     confirmar() {
-        if (this.movimientoReducido.matches || document.documentElement.dataset.tema !== 'espacio') return;
+        if (this.boton.hidden || this.movimientoReducido.matches || document.documentElement.dataset.tema !== 'espacio') return;
         this.boton.animate([
             { boxShadow:'0 0 0 0 #d1adf999' },
             { boxShadow:'0 0 0 17px #d1adf900' },

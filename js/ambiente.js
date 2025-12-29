@@ -28,7 +28,7 @@ export class SistemaSonido {
     }
 
     reproducir(tipo) {
-        if (!this.sonidoActivado) return;
+        if (!this.sonidoActivado || this.enConcentracion) return;
 
         switch(tipo) {
             case 'click':
