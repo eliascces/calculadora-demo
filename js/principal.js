@@ -19,6 +19,18 @@ const calculadora = new Calculadora((estado) => {
         : estado.fase === 'error' ? estado.actual : '';
 });
 const historial = new Historial();
+const registros = document.querySelector('#registros');
+const historialVacio = document.querySelector('#historial-vacio');
+function mostrarHistorial() {
+    const entradas = historial.registros.map(({ expresion }) => {
+        const linea = document.createElement('li');
+        linea.textContent = expresion;
+        return linea;
+    });
+    registros.replaceChildren(...entradas);
+    historialVacio.hidden = entradas.length > 0;
+}
+mostrarHistorial();
 const sonido = new SistemaSonido();
 const escena = new Escena(sonido);
 
@@ -35,6 +47,7 @@ function despachar(accion, valor) {
                 historial.registrar(
                     expresion + ' = ' + actual.textContent, calculadora.actual
                 );
+                mostrarHistorial();
                 escena.confirmar();
             }
             break;
