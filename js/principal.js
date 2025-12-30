@@ -1,3 +1,4 @@
+import { Historial } from './historial.js';
 import { leerPreferencia, guardarPreferencia } from './preferencias.js';
 import { iniciarTema } from './tema.js';
 import { Calculadora } from './calculadora.mjs';
@@ -17,6 +18,7 @@ const calculadora = new Calculadora((estado) => {
     aviso.textContent = estado.fase === 'resultado' ? 'Resultado: ' + estado.actual
         : estado.fase === 'error' ? estado.actual : '';
 });
+const historial = new Historial();
 const sonido = new SistemaSonido();
 const escena = new Escena(sonido);
 
@@ -25,10 +27,16 @@ function despachar(accion, valor) {
         case 'digito': calculadora.agregarNumero(valor); sonido.reproducir('click'); break;
         case 'operador': calculadora.elegirOperacion(valor); sonido.reproducir('operacion'); break;
         case 'igual': {
-            const pendiente = calculadora.fase === 'entrada' && calculadora.operador;
+            const expresion = calculadora.fase === 'entrada' && calculadora.operador
+                ? anterior.textContent + ' ' + actual.textContent : '';
             calculadora.calcular();
             sonido.reproducir('igual');
-            if (pendiente && calculadora.fase === 'resultado') escena.confirmar();
+            if (expresion && calculadora.fase === 'resultado') {
+                historial.registrar(
+                    expresion + ' = ' + actual.textContent, calculadora.actual
+                );
+                escena.confirmar();
+            }
             break;
         }
         case 'borrar': calculadora.limpiar(); break;
