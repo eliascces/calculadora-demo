@@ -22,9 +22,13 @@ const historial = new Historial();
 const registros = document.querySelector('#registros');
 const historialVacio = document.querySelector('#historial-vacio');
 function mostrarHistorial() {
-    const entradas = historial.registros.map(({ expresion }) => {
+    const entradas = historial.registros.map(({ expresion, valor }) => {
         const linea = document.createElement('li');
-        linea.textContent = expresion;
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.textContent = expresion;
+        boton.addEventListener('click', () => calculadora.recuperar(valor));
+        linea.append(boton);
         return linea;
     });
     registros.replaceChildren(...entradas);

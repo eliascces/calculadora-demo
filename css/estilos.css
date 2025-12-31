@@ -305,3 +305,7 @@ button, summary { touch-action: manipulation; }
 .historial ol { list-style: none; padding: 0; margin: 9px 0 0; }
 .historial p { color: var(--texto-suave); }
 .historial li { font-variant-numeric: tabular-nums; }
+
+.historial li + li { border-top: 1px solid var(--borde); }
+.historial li button { width: 100%; border: 0; background: transparent; text-align: left; min-height: 38px; padding: 6px 0; overflow-wrap: anywhere; }
+.historial li button:hover { color: var(--foco); }

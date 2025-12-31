@@ -83,6 +83,15 @@ export class Calculadora {
         this.actualizarPantalla();
     }
 
+    recuperar(valor) {
+        this.actual = valor;
+        this.anterior = '';
+        this.operador = null;
+        this.fase = 'resultado';
+        this.mensaje = '';
+        this.actualizarPantalla();
+    }
+
     indicarError(mensaje) {
         this.actual = 'Error';
         this.anterior = '';
