@@ -10,11 +10,15 @@ const anterior = document.querySelector('#anterior');
 const actual = document.querySelector('#actual');
 const teclado = document.querySelector('.botones');
 const aviso = document.querySelector('#aviso-calculo');
+const copiar = document.querySelector('#copiar');
+const avisoCopia = document.querySelector('#aviso-copia');
 
 const calculadora = new Calculadora((estado) => {
     anterior.textContent = estado.anterior;
     actual.textContent = estado.actual;
     pantalla.dataset.fase = estado.fase;
+    copiar.disabled = estado.fase === 'error';
+    avisoCopia.textContent = '';
     aviso.textContent = estado.fase === 'resultado' ? 'Resultado: ' + estado.actual
         : estado.fase === 'error' ? estado.actual : '';
 });
@@ -103,4 +107,13 @@ concentracion.addEventListener('click', () => {
     const activa = concentracion.getAttribute('aria-pressed') !== 'true';
     aplicarConcentracion(activa);
     guardarPreferencia('concentracion', activa);
+});
+
+copiar.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(calculadora.actual);
+        avisoCopia.textContent = 'Resultado copiado';
+    } catch {
+        avisoCopia.textContent = 'No se pudo copiar el resultado';
+    }
 });
