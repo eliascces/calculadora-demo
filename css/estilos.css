@@ -312,3 +312,5 @@ button, summary { touch-action: manipulation; }
 
 .aviso-copia { text-align: center; color: var(--texto-suave); margin: 8px 0 0; }
 .aviso-copia:empty { margin: 0; }
+
+#vaciar-historial { margin-top: 8px; }

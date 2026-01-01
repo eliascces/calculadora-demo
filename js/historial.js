@@ -10,6 +10,11 @@ export class Historial {
         ).slice(0, maximo) : [];
     }
 
+    vaciar() {
+        this.registros = [];
+        guardarPreferencia('historial', []);
+    }
+
     registrar(expresion, valor) {
         this.registros = [{ expresion, valor }, ...this.registros].slice(0, maximo);
         guardarPreferencia('historial', this.registros);
