@@ -107,6 +107,7 @@ function aplicarConcentracion(activa) {
     concentracion.setAttribute('aria-pressed', String(activa));
     document.documentElement.dataset.concentracion = String(activa);
     escena.boton.hidden = activa;
+    if (activa) escena.detener();
     sonido.enConcentracion = activa;
 }
 aplicarConcentracion(leerPreferencia('concentracion', false) === true);
