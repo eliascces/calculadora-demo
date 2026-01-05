@@ -16,7 +16,7 @@ export class Calculadora {
     }
 
     borrar() {
-        if (this.fase === 'error') return this.limpiar();
+        if (this.fase === 'error' || this.fase === 'resultado') return this.limpiar();
         const anterior = this.actual.slice(0, -1);
         this.actual = anterior === '-' || anterior === '' ? '0' : anterior;
         this.actualizarPantalla();
@@ -44,6 +44,7 @@ export class Calculadora {
         }
         if (this.anterior !== '') {
             this.calcular();
+            if (this.fase === 'error') return;
         }
         this.operador = operador;
         this.anterior = this.actual;
@@ -121,7 +122,7 @@ export class Calculadora {
         if (cadenaNumero === 'Error') return this.mensaje;
         const texto = String(cadenaNumero);
         if (texto.includes('e')) return texto;
-        if (this.fase === 'resultado' && Math.abs(Number(texto)) >= 1e15) return Number(texto).toExponential(9).replace(/0+e/, 'e').replace('.e', 'e');
+        if (this.fase === 'resultado' && Math.abs(Number(texto)) >= 1e15) return Number(texto).toExponential();
         const [parteEntera, decimal] = texto.split('.');
         const enteroFormateado = parteEntera === '-0' ? '-0' : Number(parteEntera).toLocaleString('es-PE');
         return decimal !== undefined ? enteroFormateado + '.' + decimal : enteroFormateado;
