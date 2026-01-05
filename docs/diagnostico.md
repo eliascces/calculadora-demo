@@ -24,3 +24,5 @@ Se reprodujeron los casos mediante el teclado en pantalla y los manejadores orig
 ## Revisión de los dos temas
 
 Se comprobó la operación 42 + 23 en Gatitos y Espacio a 1280 × 800 y 375 × 812. El fondo queda detrás de los controles. En móvil el teclado va primero y la mascota se mueve debajo. La tipografía local se sirve con el tipo de archivo correspondiente.
+
+El motor y las escenas cargan desde archivos locales. Las reacciones usan Web Animations y la escena sigue visible cuando esa API no está disponible.
