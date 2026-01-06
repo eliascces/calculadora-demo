@@ -90,3 +90,27 @@ test('alterna temas sin perder el cálculo y conserva las preferencias', async (
     assert.equal(await pagina.getByText('Todavía no hay operaciones.').isVisible(),true)
   })
 })
+
+for (const [tamaño, viewport] of Object.entries({
+  escritorio:{width:1280,height:800},
+  móvil:{width:320,height:650},
+  horizontal:{width:640,height:360},
+})) {
+  test('teclado, foco y movimiento reducido en ' + tamaño, async () => {
+    await conPagina({ viewport, reducedMotion:'reduce' }, async pagina => {
+      await tecla(pagina,'Espacio').click()
+      const igual = tecla(pagina, 'Igual')
+      await igual.scrollIntoViewIfNeeded()
+      const sinDesborde = await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+      assert.equal(sinDesborde, true)
+      assert.equal(await igual.isVisible(),true)
+      await pagina.keyboard.press('Tab')
+      assert.notEqual(await pagina.evaluate(() => getComputedStyle(document.activeElement).outlineStyle),'none')
+      await tecla(pagina,'Saludar al gato astronauta').click()
+      const movimiento = await pagina.locator('.mascota-figura').evaluate(el => el.getAnimations().length)
+      assert.equal(movimiento,0)
+      await pagina.keyboard.type('1+2=')
+      assert.equal(await pagina.locator('#aviso-calculo').textContent(),'Resultado: 3')
+    })
+  })
+}
