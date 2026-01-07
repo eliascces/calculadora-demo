@@ -1,28 +1,23 @@
 # Calculadora Demo
 
-Una calculadora interactiva con gatitos animados que reaccionan a los clicks.
+Calculadora web en español con temas **Gatitos** y **Espacio**. Conserva la operación al cambiar de tema. Los controles permiten copiar el resultado, recuperar operaciones recientes y activar Concentración para ocultar los efectos y silenciar el sonido.
 
-##  Características
+## Uso local
 
-- Calculadora funcional con operaciones básicas (principal version)
-- Gatitos animados con personalidades
-- Efectos de sonido generados programáticamente
-- Diseño responsive y moderno
-- Animaciones fluidas con Anime.js
+Requiere Node.js 22 o posterior. Ejecuta `npm run dev` y abre [la demo local](http://127.0.0.1:8140/). La aplicación carga sus recursos desde el proyecto.
 
-##  Cómo usar
+Usa los botones o el teclado. Punto y coma introducen decimales. Enter o igual resuelve una operación, Escape limpia y Retroceso borra un dígito mientras escribes.
 
-1. Abre `index.html` en tu navegador
-2. Usa la calculadora normalmente (no es avanzada solo que cumple con lo necesario)
-3. Interactúa con los gatitos que aparecen, puede tardar un poco solo espera
+| Entrada | Resultado |
+|---|---:|
+| 0.1 + 0.2 | 0.3 |
+| 200 + 10 % | 220 |
+| 200 × 10 % | 20 |
+| 200 ÷ 10 % | 2000 |
 
-##  Tecnologías
+Las operaciones encadenadas se resuelven de izquierda a derecha. Véanse [las reglas del motor](docs/calculo.md) y [los créditos](assets/creditos.md).
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Anime.js
+## Pruebas
 
-## 📄 Licencia
-
-MIT License
+- `npm test` ejecuta las pruebas del motor.
+- `npm ci`, `npx playwright install chromium` y `npm run test:navegador` preparan y ejecutan las pruebas en Chromium.
