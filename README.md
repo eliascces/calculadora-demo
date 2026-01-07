@@ -2,6 +2,12 @@
 
 Calculadora web en español con temas **Gatitos** y **Espacio**. Conserva la operación al cambiar de tema. Los controles permiten copiar el resultado, recuperar operaciones recientes y activar Concentración para ocultar los efectos y silenciar el sonido.
 
+## Temas
+
+![Tema Gatitos con el resultado 65](docs/gatitos.webp)
+
+![Tema Espacio con el resultado 65](docs/espacio.webp)
+
 ## Uso local
 
 Requiere Node.js 22 o posterior. Ejecuta `npm run dev` y abre [la demo local](http://127.0.0.1:8140/). La aplicación carga sus recursos desde el proyecto.
